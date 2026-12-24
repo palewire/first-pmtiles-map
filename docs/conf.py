@@ -1,9 +1,9 @@
 """Configuration file for the Sphinx documentation builder."""
 
-from datetime import datetime
+from datetime import UTC, datetime
 
 project = "First PMTiles Map"
-year = datetime.now().year
+year = datetime.now(UTC).year
 copyright = f"{year} palewire"
 
 templates_path = ["_templates"]

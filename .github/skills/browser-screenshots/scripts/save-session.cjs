@@ -204,11 +204,11 @@ if (args.includes('--list')) {
     console.log('No sessions saved yet.');
     process.exit(0);
   }
-  
+
   const sessions = fs.readdirSync(SESSION_DIR)
     .filter(f => f.endsWith('.json'))
     .map(f => f.replace('.json', ''));
-  
+
   if (sessions.length === 0) {
     console.log('No sessions saved yet.');
   } else {

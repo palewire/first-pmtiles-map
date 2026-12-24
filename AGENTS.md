@@ -54,3 +54,66 @@ Because the tutorial embeds the demo site, changes to the tutorial that affect t
 - `docs/_static/videos/...`
 
 When capturing browser screenshots for the tutorial, prefer writing outputs directly into those folders so embeds in `docs/*.md` can reference `_static/...` paths.
+
+### Tutorial text and student code
+
+Never change tutorial wording, the code samples students are meant to type, or
+the commands the tutorial teaches, unless a tool change forces it. Ruff, ty and
+the pre-commit hooks only look at the helper scripts and tests, not at
+`docs/*.md`, `src/index.html` or the skill scripts under `.github/skills/`.
+
+## Development Workflow
+
+This repository follows the [python-open-source-template](https://github.com/palewire/python-open-source-template)
+standards for tooling. It has no Python library of its own: the Python here is
+the Sphinx site and a few helper scripts.
+
+```sh
+make bootstrap   # Install locked dependencies and link the agent skills
+make check       # Fast, non-mutating lint, format, type and workflow checks
+make verify      # Full local CI suite: checks, tests and a strict docs build
+make docs-check  # Build the tutorial and fail on warnings
+```
+
+`make` with no arguments still builds the demo map's tiles, as described above.
+Use `make fix` or `make hooks` only when changes to files are intended.
+
+### Publishing
+
+Pushes to `main` publish two things: the tutorial (`docs.yaml` uploads it to
+S3) and the demo map (`pages.yml` uploads `src/` to GitHub Pages). Never
+dispatch those workflows or merge to `main` without approval.
+
+### Worktrees and parallel agents
+
+Start new work from the remote copy of `main`, never from local `main`:
+
+```sh
+git fetch origin main
+git worktree add -b my-branch ../first-pmtiles-map-my-branch origin/main
+cd ../first-pmtiles-map-my-branch
+make bootstrap
+```
+
+- Edit only the current checkout. Do not use `git stash`, `git reset` or
+  `git clean` where another session may be working.
+- After a pull request merges, remove its worktree and local branch
+  (`make prune-worktrees` lists what is safe to remove).
+
+### Lint and type suppressions
+
+`make check` runs `scripts/check_suppression_inventory.py`, which fails when a
+`# noqa`, `# ty: ignore[...]` or `# type: ignore` comment is added or removed
+without updating `scripts/suppression_baseline.json`. Fix the code first; if a
+suppression is truly needed, name the rule and the reason.
+
+### Agent skills
+
+Skills live in `.github/skills/<name>/SKILL.md` (`make link-skills` links
+`.claude/skills` to them). Each needs front matter with `name` (the folder name)
+and `description`. `code-review` and `work-safely` come from the template; the
+screenshot and video skills are specific to this tutorial.
+
+### Environment files
+
+Never read, print or commit `.env` files or credentials.

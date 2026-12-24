@@ -185,10 +185,10 @@ function getMacOSWindowIdFallback() {
   const script = `
     ObjC.import('CoreGraphics');
     ObjC.import('Cocoa');
-    
+
     const windowList = $.CGWindowListCopyWindowInfo($.kCGWindowListOptionOnScreenOnly, $.kCGNullWindowID);
     const windows = ObjC.deepUnwrap(windowList);
-    
+
     for (const win of windows) {
       const ownerName = win.kCGWindowOwnerName || '';
       const windowName = win.kCGWindowName || '';

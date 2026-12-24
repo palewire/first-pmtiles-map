@@ -2,10 +2,10 @@
 
 Clone the repository. Move into the directory on your terminal.
 
-Install dependencies for development.
+Prepare the checkout and install dependencies for development.
 
 ```sh
-uv sync --all-extras
+make bootstrap
 ```
 
 Install pre-commit to run a battery of automatic quick fixes against your work.
@@ -14,13 +14,17 @@ Install pre-commit to run a battery of automatic quick fixes against your work.
 uv run pre-commit install
 ```
 
-Run tests.
+Run the fast, non-mutating checks.
 
 ```sh
-uv run pytest
+make check
 ```
 
-Before you release your package, be sure to customize the `setup.py` file to fit your project.
+Run the complete local verification suite, including a strict build of the tutorial, before opening a pull request.
+
+```sh
+make verify
+```
 
 ## Documentation
 

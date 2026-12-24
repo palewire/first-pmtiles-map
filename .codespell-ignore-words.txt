@@ -9,3 +9,4 @@ __pycache__
 pmtiles
 maplibre
 maplibregl
+pre-select
