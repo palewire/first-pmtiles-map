@@ -1,0 +1,10 @@
+rules:
+  # Keep version-tagged Actions references until the template adopts SHA pinning.
+  unpinned-uses:
+    disable: true
+  # The Pages workflow publishes the demo map, so it needs these two write
+  # permissions. Moving them to the deploy job is the usual fix, but it cannot
+  # be tested without publishing, so they stay at the workflow level for now.
+  excessive-permissions:
+    ignore:
+      - pages.yml

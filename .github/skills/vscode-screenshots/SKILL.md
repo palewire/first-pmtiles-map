@@ -129,8 +129,8 @@ When embedding in `.svx` files, use the Screenshot component **without** browser
   import Screenshot from '$lib/components/Screenshot.svelte';
 </script>
 
-<Screenshot 
-  src="/screenshots/week-1/vscode-source-control.png" 
+<Screenshot
+  src="/screenshots/week-1/vscode-source-control.png"
   alt="VSCode Source Control panel showing staged changes"
   showChrome={false}
 />
@@ -176,7 +176,7 @@ On Linux, ensure one of these tools is installed:
 **When running from Cline (VSCode integrated terminal):**
 
 1. Run the capture command - the instruction box appears
-2. Press Enter to start the 5-second countdown  
+2. Press Enter to start the 5-second countdown
 3. Quickly navigate away from the terminal tab (click on an editor tab or use Cmd+1)
 4. Set up the VSCode view you want during the countdown
 5. When the interactive capture triggers, click on the VSCode window
